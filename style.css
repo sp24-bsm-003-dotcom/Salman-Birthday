@@ -1,0 +1,958 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===========================
+   WEBSITE
+=========================== */
+
+#website{
+    display:none;
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+    animation:fade 1.5s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* ===========================
+   STAR BACKGROUND
+=========================== */
+
+#stars{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation:moveStars 120s linear infinite;
+    z-index:0;
+}
+
+@keyframes moveStars{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:0 10000px;
+    }
+}
+
+/* Individual Twinkling Stars */
+
+.star{
+    position:fixed;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+    z-index:1;
+    pointer-events:none;
+}
+
+@keyframes twinkle{
+
+    0%{
+        opacity:.2;
+        transform:scale(.8);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(2);
+    }
+
+}
+
+/* ===========================
+   OVERLAY
+=========================== */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to bottom,#020617,#081b45,#000);
+    z-index:0;
+}
+
+/* ===========================
+   MOON
+=========================== */
+
+.moon{
+    position:fixed;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#fff9c4;
+    box-shadow:0 0 60px #fff176;
+    z-index:2;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+.hero h2{
+
+    color:#FFD166;
+
+    letter-spacing:2px;
+
+    margin-bottom:20px;
+
+    font-weight:300;
+
+}
+
+.hero h1{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:80px;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    max-width:700px;
+
+    font-size:22px;
+
+    line-height:35px;
+
+    margin-bottom:40px;
+
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+button{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:40px;
+
+    font-size:20px;
+
+    background:#ff4d8d;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    background:#ff79a8;
+
+    box-shadow:0 0 25px #ff79a8;
+
+}
+
+/* ===========================
+   STORY
+=========================== */
+
+.next{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+.next h2{
+
+    font-size:55px;
+
+    font-family:'Great Vibes',cursive;
+
+    margin-bottom:20px;
+
+}
+
+.next p{
+
+    font-size:22px;
+
+    max-width:700px;
+
+}
+
+/* ===========================
+   PASSWORD SCREEN
+=========================== */
+
+#lock-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#020617;
+
+    z-index:999;
+
+}
+
+.lock-box{
+
+    width:360px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+.lock-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    margin:20px 0;
+
+    font-size:18px;
+
+    text-align:center;
+
+}
+
+#error{
+
+    color:#ff6b81;
+
+    margin-top:15px;
+
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    animation:floatHeart 8s linear forwards;
+
+    pointer-events:none;
+
+    z-index:5;
+
+}
+
+@keyframes floatHeart{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+   SHOOTING STAR
+=========================== */
+
+.shooting-star{
+
+    position:fixed;
+
+    width:3px;
+
+    height:120px;
+
+    background:linear-gradient(white,transparent);
+
+    transform:rotate(-45deg);
+
+    animation:shoot 2.5s linear forwards;
+
+    z-index:3;
+
+}
+
+@keyframes shoot{
+
+    from{
+
+        transform:translate(0,0) rotate(-45deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translate(1200px,700px) rotate(-45deg);
+
+        opacity:0;
+
+    }
+
+}
+/* STORY */
+
+.story{
+
+    min-height:100vh;
+
+    padding:120px 20px;
+
+    text-align:center;
+
+}
+
+.story h1{
+
+    font-size:70px;
+
+    font-family:'Great Vibes',cursive;
+
+    margin-bottom:70px;
+
+}
+
+.timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:40px;
+
+    max-width:900px;
+
+    margin:auto;
+
+}
+
+.card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    transition:.5s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 30px rgba(255,255,255,.3);
+
+}
+
+.card h2{
+
+    color:#FFD166;
+
+    margin-bottom:20px;
+
+}
+
+.card p{
+
+    font-size:20px;
+
+    line-height:36px;
+
+}
+/* ===========================
+   GALLERY
+=========================== */
+
+.gallery{
+    padding:120px 50px;
+    text-align:center;
+}
+
+.gallery h1{
+    font-size:70px;
+    font-family:'Great Vibes', cursive;
+    margin-bottom:60px;
+    color:white;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.photo-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+}
+
+.photo-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+.photo-card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    display:block;
+}
+
+.photo-card p{
+    padding:20px;
+    font-size:18px;
+    color:white;
+}/* ===========================
+   MEMORIES
+=========================== */
+
+.memories{
+    padding:120px 50px;
+}
+
+.memories h1{
+    text-align:center;
+    font-size:70px;
+    font-family:'Great Vibes', cursive;
+    margin-bottom:80px;
+}
+
+.memory-card{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    margin-bottom:100px;
+}
+
+.memory-card.reverse{
+    flex-direction:row-reverse;
+}
+
+.memory-card img{
+    width:450px;
+    max-width:100%;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(255,255,255,.2);
+}
+
+.memory-text{
+    flex:1;
+}
+
+.memory-text h2{
+    color:#FFD166;
+    margin-bottom:20px;
+    font-size:35px;
+}
+
+.memory-text p{
+    font-size:22px;
+    line-height:1.8;
+}
+
+@media(max-width:768px){
+
+    .memory-card,
+    .memory-card.reverse{
+        flex-direction:column;
+        text-align:center;
+    }
+
+}
+/* ===========================
+   LOVE LETTER
+=========================== */
+
+.letter-section{
+
+    padding:120px 20px;
+
+    text-align:center;
+
+}
+
+.letter-section h1{
+
+    font-size:65px;
+
+    font-family:'Great Vibes',cursive;
+
+    margin-bottom:60px;
+
+}
+
+.envelope{
+
+    width:700px;
+
+    max-width:90%;
+
+    margin:auto;
+
+    cursor:pointer;
+
+}
+
+.front{
+
+    width:100%;
+
+    height:220px;
+
+    background:#ff6b9a;
+
+    border-radius:15px;
+
+    box-shadow:0 0 30px rgba(255,105,180,.4);
+
+    transition:.5s;
+
+}
+
+.letter{
+
+    display:none;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    margin-top:20px;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    animation:fade 1s;
+
+}
+
+.letter h2{
+
+    color:#FFD166;
+
+    margin-bottom:25px;
+
+}
+
+.letter p{
+
+    font-size:20px;
+
+    line-height:38px;
+
+}
+/* ===========================
+   LOVE LETTER SECTION
+=========================== */
+
+.letter-section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:120px 20px;
+    text-align:center;
+}
+
+.letter-section h1{
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+    color:white;
+    margin-bottom:50px;
+}
+
+/* ===========================
+   ENVELOPE
+=========================== */
+
+.envelope{
+    position:relative;
+    width:340px;
+    height:220px;
+    cursor:pointer;
+    transition:.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+.envelope-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff9dbb;
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.envelope-flap{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #ff6f9f;
+    transform-origin:top;
+    transition:1s;
+    z-index:5;
+}
+
+.wax-seal{
+    position:absolute;
+    top:72px;
+    left:50%;
+    transform:translateX(-50%);
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#b3002d;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    z-index:10;
+    box-shadow:0 0 20px rgba(255,0,80,.5);
+}
+
+/* ===========================
+   OLD LETTER PAPER
+=========================== */
+
+.paper{
+    display:none;
+
+    width:850px;
+    max-width:90%;
+
+    margin-top:-20px;
+
+    padding:60px;
+
+    background:
+    url("https://www.transparenttextures.com/patterns/old-paper.png"),
+    #f7e6b5;
+
+    border-radius:15px;
+
+    color:#4d2d16;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+
+    position:relative;
+
+    animation:paperSlide 1s ease;
+}
+
+.paper h2{
+    text-align:center;
+    font-size:55px;
+    font-family:'Great Vibes',cursive;
+    color:#b22222;
+    margin-bottom:35px;
+}
+
+.paper p{
+    font-size:22px;
+    line-height:42px;
+    white-space:pre-line;
+    text-align:left;
+}
+
+/* ===========================
+   KISS MARKS
+=========================== */
+
+.paper::before{
+    content:"💋";
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:40px;
+    transform:rotate(15deg);
+}
+
+.paper::after{
+    content:"💋";
+    position:absolute;
+    bottom:20px;
+    left:30px;
+    font-size:40px;
+    transform:rotate(-20deg);
+}
+
+/* Extra kiss marks */
+
+.paper span{
+    position:absolute;
+}
+
+/* ===========================
+   PAPER ANIMATION
+=========================== */
+
+@keyframes paperSlide{
+
+    from{
+        opacity:0;
+        transform:translateY(-180px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===========================
+   LETTER BUTTON
+=========================== */
+
+.letter-btn-container{
+    text-align:center;
+    margin-top:70px;
+}
+
+.letter-btn{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:40px;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:linear-gradient(45deg,#ff4d8d,#ff8fb3);
+
+    box-shadow:0 0 25px rgba(255,105,180,.5);
+
+    transition:.4s;
+}
+
+.letter-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 40px rgba(255,105,180,.8);
+
+}
+/* ===========================
+   STORY TO GALLERY BUTTON
+=========================== */
+
+.story-next{
+
+    margin-top:70px;
+
+    text-align:center;
+
+}
+
+.next-gallery-btn{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:linear-gradient(45deg,#ff4d8d,#ff8fb3);
+
+    box-shadow:0 0 25px rgba(255,105,180,.5);
+
+    transition:.4s;
+
+}
+
+.next-gallery-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 40px rgba(255,105,180,.8);
+
+}
+/* ===========================
+SECTION NAVIGATION BUTTONS
+=========================== */
+
+.story-next,
+.gallery-next,
+.memory-next{
+
+    text-align:center;
+
+    margin:70px 0;
+
+}
+
+.next-gallery-btn,
+.gallery-btn,
+.memory-btn{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:linear-gradient(45deg,#ff4d8d,#ff8fb3);
+
+    box-shadow:0 0 25px rgba(255,105,180,.5);
+
+    transition:.4s;
+
+}
+
+.next-gallery-btn:hover,
+.gallery-btn:hover,
+.memory-btn:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 40px rgba(255,105,180,.8);
+
+}

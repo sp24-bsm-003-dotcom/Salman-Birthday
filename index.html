@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sallu ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Password Screen -->
+    <div id="lock-screen">
+
+        <div class="lock-box">
+
+            <h1>❤️</h1>
+
+            <h2>A Special Surprise Awaits...</h2>
+
+            <p>Enter Our Special Date</p>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="DD-MM">
+
+            <button onclick="checkPassword()">
+                Unlock 🔓
+            </button>
+
+            <p id="error"></p>
+
+        </div>
+
+    </div>
+
+    <!-- Main Website -->
+    <div id="website">
+
+        <div id="stars"></div>
+
+        <div class="overlay"></div>
+
+        <div class="moon"></div>
+
+        <section class="hero">
+
+            <h2>Made with by Fariii</h2>
+
+            <h1 id="typing"></h1>
+
+            <p>
+                Every star reminds me of a beautiful moment we've shared together.
+            </p>
+
+                <a href="#story">
+    <button id="journeyBtn">
+        ✨ Begin Our Journey
+    </button>
+</a>
+
+        </section>
+
+        <!-- ===================== STORY ===================== -->
+
+<section id="story" class="story">
+
+    <h1>❤️ Our Story ❤️</h1>
+
+    <div class="timeline">
+
+        <div class="card">
+            <h2>🌸 16 March 2025</h2>
+            <p>
+                The day we started talking.
+                I never imagined that one simple conversation
+                would become one of the most beautiful chapters of my life.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🎵 Until I Found You</h2>
+            <p>
+                Every time I hear this song,
+                it reminds me of you.
+                It reminds me how lucky I am to have found someone
+                who makes my world brighter.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>💖 Thank You</h2>
+            <p>
+                Thank you for every smile.
+                Every laugh.
+                Every late-night conversation.
+                Every moment that became my favorite memory.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="story-next">
+        <a href="#gallery">
+            <button class="next-gallery-btn">
+                📸 Let's Relive Our Beautiful Memories ❤️
+            </button>
+        </a>
+    </div>
+
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+
+<section id="gallery" class="gallery">
+
+    <h1>📸 Our Beautiful Memories</h1>
+
+    <div class="gallery-grid">
+
+        <div class="photo-card">
+            <img src="images/photo1.jpg">
+            <p>Every picture tells our story ❤️</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="images/photo2.jpg">
+            <p>My favorite smile in the world 😊</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="images/photo3.jpg">
+            <p>Thank you for always being there 💖</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="images/photo4.jpg">
+            <p>You make every day brighter ✨</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="images/photo5.jpg">
+            <p>Forever my safe place 🌙</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="images/photo6.jpg">
+            <p>I love making memories with you ❤️</p>
+        </div>
+
+    </div>
+
+    <div class="gallery-next">
+        <a href="#memories">
+            <button class="gallery-btn">
+                💖 Continue Our Story
+            </button>
+        </a>
+    </div>
+
+</section>
+
+<!-- ===================== MEMORIES ===================== -->
+
+<section id="memories" class="memories">
+
+    <h1>💖 Special Memories 💖</h1>
+
+    <div class="memory-card">
+
+        <img src="images/photo1.jpg">
+
+        <div class="memory-text">
+
+            <h2>🌸 16 March 2025</h2>
+
+            <p>
+                The day we started talking.
+                I never knew one conversation could change so much.
+                Looking back now,
+                it was the beginning of something beautiful.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="memory-card reverse">
+
+        <img src="images/photo2.jpg">
+
+        <div class="memory-text">
+
+            <h2>✨ My Favorite Person</h2>
+
+            <p>
+                Every day with you became a memory worth keeping.
+                Thank you for all the smiles,
+                laughter and happiness.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="memory-card">
+
+        <img src="images/photo3.jpg">
+
+        <div class="memory-text">
+
+            <h2>🌙 Until I Found You</h2>
+
+            <p>
+                This song always reminds me of you.
+                It feels like it was written for our story.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="memory-next">
+        <a href="#letter">
+            <button class="memory-btn">
+                💌 I Have One Last Thing To Tell You...
+            </button>
+        </a>
+    </div>
+
+</section>
+
+<!-- ===================== LETTER ===================== -->
+
+<section id="letter" class="letter-section">
+
+    <h1>💌 A Letter Just For You 💌</h1>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+
+        <div class="envelope-back"></div>
+
+        <div class="envelope-flap"></div>
+
+        <div class="wax-seal">❤️</div>
+
+    </div>
+
+    <div class="paper" id="paper">
+
+        <h2>My Dearest Sallu ❤️</h2>
+
+        <p id="letterText"></p>
+
+    </div>
+
+    <audio id="loveSong" loop>
+        <source src="music/until-i-found-you.mp3" type="audio/mpeg">
+    </audio>
+
+</section>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
